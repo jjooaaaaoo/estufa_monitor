@@ -1,0 +1,36 @@
+<!--
+  Permissões necessárias para BLE, a inserir dentro da tag <manifest>,
+  ANTES da tag <application>, no arquivo gerado por `flutter create`:
+  android/app/src/main/AndroidManifest.xml
+
+  Certifique-se de que a tag <manifest> declare o namespace `tools`:
+  <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:tools="http://schemas.android.com/tools">
+-->
+
+<!-- Android 12+ (API 31+): escaneamento e conexão BLE em tempo de execução.
+     `neverForLocation` dispensa ACCESS_FINE_LOCATION nesses dispositivos,
+     pois o app não usa o escaneamento para inferir localização. -->
+<uses-permission android:name="android.permission.BLUETOOTH_SCAN"
+    android:usesPermissionFlags="neverForLocation"
+    tools:targetApi="s" />
+<uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+<!-- Android < 12: BLUETOOTH/BLUETOOTH_ADMIN + localização são exigidos
+     pelo sistema para o escaneamento BLE. -->
+<uses-permission android:name="android.permission.BLUETOOTH"
+    android:maxSdkVersion="30" />
+<uses-permission android:name="android.permission.BLUETOOTH_ADMIN"
+    android:maxSdkVersion="30" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+    android:maxSdkVersion="30" />
+
+<!-- Android 13+ (API 33+): necessária para exibir notificações locais de
+     alerta (flutter_local_notifications). -->
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+<!-- Declara que o app depende de BLE, mas não exige o hardware para ser
+     listado na Play Store (útil durante desenvolvimento/testes). -->
+<uses-feature
+    android:name="android.hardware.bluetooth_le"
+    android:required="false" />
